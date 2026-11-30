@@ -108,3 +108,35 @@ a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 .hint-touch { display: none; }
 @media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
 @media (max-width: 760px) { .play-ui { left: 1.5rem; bottom: 2rem; } }
+
+/* ===== Intro: el logo aparece, gira y se desvanece ===== */
+.intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--portada); cursor: pointer;
+  animation: introFondo 2.9s ease forwards;
+}
+.intro img {
+  width: clamp(84px, 14vw, 140px); height: auto; opacity: 0;
+  filter: drop-shadow(0 0 24px rgba(47,91,255,.55));
+  animation: introLogo 2.5s cubic-bezier(.45,0,.2,1) forwards;
+}
+@keyframes introLogo {
+  0%   { opacity: 0; transform: scale(.45) rotate(-270deg); }
+  30%  { opacity: 1; transform: scale(1) rotate(0deg); }
+  70%  { opacity: 1; transform: scale(1) rotate(360deg); }
+  100% { opacity: 0; transform: scale(1.35) rotate(540deg); }
+}
+@keyframes introFondo {
+  0%, 78% { opacity: 1; visibility: visible; }
+  100%    { opacity: 0; visibility: hidden; }
+}
+/* La portada entra cuando termina la intro */
+#inicio .wrap { animation: heroEntra 1s ease 2.2s both; }
+@keyframes heroEntra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation-duration: 1.8s; }
+  .intro img { animation: introSuave 1.6s ease forwards; }
+  @keyframes introSuave { 0% { opacity: 0; } 40%, 70% { opacity: 1; } 100% { opacity: 0; } }
+  #inicio .wrap { animation: heroEntra .6s ease 1.4s both; }
+}
